@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
 import { User } from 'src/users/entities/user.entity';
 import { JwtService } from '@nestjs/jwt';
-import { UsersService } from 'src/users/users.service'; // adjust path to your users module
+import { UsersService } from 'src/users/users.service'; 
 import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 
@@ -13,7 +13,16 @@ export class AuthService {
     ) {}
 
     async register(body: RegisterDto) {
-        // Save the user (replace with your actual userService or repository logic)
+        // Check if the user exists
+        const existingUser = await this.userService.findByEmail(body.email);
+        if (existingUser) {
+            throw new ConflictException('User already exists');
+        }
+
+        const hashedPassword = await bcrypt.hash(body.password, 10);
+        body.password = hashedPassword;
+
+        //Save the user
         const newUser = await this.userService.create(body);
 
         // Build the JWT payload
@@ -29,8 +38,8 @@ export class AuthService {
         };
     }
 
-    async login(User: User){
-        /*const user = await this.userService.findByEmail(email);
+    async login(email: string, password: string){
+        const user = await this.userService.findByEmail(email);
         if (!user) {
             throw new UnauthorizedException('Invalid credentials');
         }
@@ -38,12 +47,12 @@ export class AuthService {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             throw new UnauthorizedException('Invalid credentials');
-        }*/
+        }
 
         const payload = { 
-            email: User.email, 
-            UserType: User.UserType, 
-            sub: User.id
+            email: user.email, 
+            UserType: user.UserType, 
+            sub: user.id
         };
 
         return{

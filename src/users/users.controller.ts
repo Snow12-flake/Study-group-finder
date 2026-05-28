@@ -6,7 +6,7 @@ import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto'; 
 import { UpdateUser } from './dto/update-user.dto'; 
 import { RegisterDto } from 'src/auth/dto/register.dto';
-import {ApiTags, ApiOperations} from '@nestjs/swagger';
+import {ApiTags, ApiOperation} from '@nestjs/swagger';
 
 @ApiTags('ussers')
 @Controller('users')
@@ -16,11 +16,11 @@ export class UsersController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin') // only admin role can access
   
-  @Get('all')
+  /*@Get('all')
   findAllUsers() {
     return ['User1', 'User2', 'User3'];
   }
-  
+  */
   @Get()
   getAllUsers() {
     return this.usersService.findAll();
@@ -31,8 +31,8 @@ export class UsersController {
     return this.usersService.findOne(id);
   } 
    @Post() 
-  create(@Body() createUserDto: CreateUserDto) { 
-    return this.usersService.create(createUserDto); 
+  create(@Body() RegisterDto: RegisterDto) { 
+    return this.usersService.create(RegisterDto); 
   }
   @Patch(':id')
   updateUser(

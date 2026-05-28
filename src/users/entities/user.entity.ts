@@ -47,11 +47,6 @@ export class User {
   @ApiProperty()  
   @Column({ length: 255, nullable: true })
       profilePicture?: string;
-
-  @ApiProperty()    
-  @Column({length:255,nullable:true})
-      UserType?:string;
-
   
 }
 

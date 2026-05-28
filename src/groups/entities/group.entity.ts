@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import {ApiProperty} from '@nesjs/swagger';
+import {ApiProperty} from '@nestjs/swagger';
 
 @Entity('groups')
 export class Group {

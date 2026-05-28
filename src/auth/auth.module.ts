@@ -20,6 +20,6 @@ import { UsersModule } from 'src/users/users.module';
   ],
   providers: [AuthService],
   controllers: [AuthController],
-  //exports: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}
